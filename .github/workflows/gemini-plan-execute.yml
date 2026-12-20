@@ -9,8 +9,8 @@ on:
         required: false
 
 concurrency:
-  group: '${{ github.workflow }}-plan-execute-${{ github.event_name }}-${{ github.event.pull_request.number || github.event.issue.number }}'
-  cancel-in-progress: true
+  group: '${{ github.repository }}-gemini-api-queue'
+  cancel-in-progress: false
 
 defaults:
   run:
@@ -60,6 +60,9 @@ jobs:
           IS_PULL_REQUEST: '${{ !!(github.event.pull_request || github.event.issue.pull_request) }}'
           ISSUE_NUMBER: '${{ github.event.pull_request.number || github.event.issue.number }}'
           REPOSITORY: '${{ github.repository }}'
+
+      - name: 'Rate limit Gemini API requests'
+        run: sleep 65
 
       - name: 'Run Gemini CLI'
         id: 'run_gemini'
