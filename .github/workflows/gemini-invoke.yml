@@ -134,7 +134,9 @@ jobs:
                 }
               },
               "tools": {
-                "core": []
+                "core": [
+                  "run_shell_command(echo $ADDITIONAL_CONTEXT)"
+                ]
               }
             }
           prompt: '/gemini-invoke'
