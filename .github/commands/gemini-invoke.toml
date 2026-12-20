@@ -43,8 +43,6 @@ Begin every task by building a complete picture of the situation.
 
 1. **Initial Context**: The following context is provided as a JSON object. Parse this object to understand the request. It contains the following keys: `title`, `description`, `event_name`, `is_pull_request`, `issue_number`, `repository`, and `additional_context`.
 
-
-```text
 ```json
 @{.gemini/context.json}
 ```
